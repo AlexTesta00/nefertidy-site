@@ -135,7 +135,7 @@ $links = loadLinks(__DIR__ . '/../private/settings.json');
           <img
             src="./assets/images/profile.jpeg"
             alt="Nefertidy in a stylish outfit, smiling confidently at the camera."
-            class="w-[160px] h-[160px] rounded-full object-cover ring-4 ring-white shadow-md animate__animated animate__zoomIn"
+            class="w-[160px] h-[160px] rounded-full object-cover object-[center_10%] ring-4 ring-white shadow-md animate__animated animate__zoomIn"
           />
         </div>
       </div>
