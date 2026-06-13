@@ -50,8 +50,7 @@ function setupAdultModalInterception(container) {
       return;
     }
 
-    window.open(pendingUrl, '_blank', 'noopener');
-    closeModal();
+    window.location.assign(pendingUrl);
   });
 
   document.addEventListener('keydown', (event) => {

@@ -1,5 +1,5 @@
-index.php con POST token
-profile.php protetto da sessione
-settings.json fuori da public
-noindex + X-Robots-Tag
-robots.txt
+User-agent: *
+Allow: /
+
+# Sostituisci questa riga con il dominio reale dopo il deploy:
+# Sitemap: https://tuo-dominio.com/sitemap.xml
