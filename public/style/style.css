@@ -24,3 +24,142 @@ header {
     height: 33rem !important;
   }
 }
+
+/* Legal pages (privacy-policy.php, cookie-policy.php): text from private/legal/ */
+.legal-content h2 {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.legal-content h3 {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.legal-content p,
+.legal-content ul {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.legal-content ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-content li + li {
+  margin-top: 0.375rem;
+}
+
+.legal-content strong {
+  color: #1e293b;
+}
+
+.legal-content a {
+  color: #0284c7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.legal-content code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: #f1f5f9;
+  font-size: 0.85em;
+  color: #0f172a;
+}
+
+.legal-content .legal-updated {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.legal-content .legal-table {
+  margin-top: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.legal-content table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.legal-content th,
+.legal-content td {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-content th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Phones: every table row becomes a small card with labelled cells (data-label) */
+@media screen and (max-width: 639px) {
+  .legal-content table {
+    min-width: 0;
+  }
+
+  .legal-content thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .legal-content tbody,
+  .legal-content tr {
+    display: block;
+  }
+
+  .legal-content tr {
+    margin-top: 0.75rem;
+    padding: 0.375rem 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+  }
+
+  .legal-content td {
+    display: grid;
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border: 0;
+  }
+
+  .legal-content td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .legal-content td > code {
+    justify-self: start;
+  }
+}
+
+/* Cookie banner (private/consent.php): stays hidden even if the Tailwind CDN does not load */
+#cookie-banner.hidden {
+  display: none;
+}

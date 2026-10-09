@@ -2,24 +2,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../private/bootstrap.php';
+
+inAppGuard('index');
+
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: frame-ancestors 'none';");
-
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function baseUrl(): string
-{
-    $isHttps =
-        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
-        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-    return ($isHttps ? 'https' : 'http') . '://' . $host;
-}
 
 $baseUrl = baseUrl();
 $canonicalUrl = $baseUrl . '/';
@@ -69,6 +57,7 @@ $structuredData = [
   <meta name="twitter:title" content="Nefertidy | Link ufficiali">
   <meta name="twitter:description" content="Profili social verificati e aggiornamenti di Nefertidy.">
   <meta name="twitter:image" content="<?= e($ogImageUrl) ?>">
+  <?= adsenseAccountMeta() ?>
 
   <link href="./assets/icons/lock.png" rel="shortcut icon" type="image/x-icon">
   <link href="./assets/icons/lock.png" rel="apple-touch-icon">
@@ -130,5 +119,8 @@ $structuredData = [
       </div>
     </section>
   </main>
+
+  <?php require __DIR__ . '/../private/footer.php'; ?>
+  <?php require __DIR__ . '/../private/consent.php'; ?>
 </body>
 </html>

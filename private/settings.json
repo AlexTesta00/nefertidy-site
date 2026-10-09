@@ -2,16 +2,19 @@
   {
     "nome": "Contenuti esclusivi",
     "icona": "./assets/icons/lock.png",
-    "link": "https://onlyfans.com/nefertidyonlys/c7"
+    "link": "https://onlyfans.com/nefertidyonlys/c7",
+    "isExclusive": true
   },
   {
     "nome": "Instagram",
     "icona": "./assets/icons/instagram.png",
-    "link": "https://www.instagram.com/nefertidy"
+    "link": "https://www.instagram.com/nefertidy",
+    "isExclusive": false
   },
   {
     "nome": "Telegram",
     "icona": "./assets/icons/telegram.png",
-    "link": "https://t.me/+nFfb1y0G6W9jZjQ0"
+    "link": "https://t.me/+nFfb1y0G6W9jZjQ0",
+    "isExclusive": false
   }
 ]

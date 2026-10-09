@@ -2,62 +2,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../private/bootstrap.php';
+
+inAppGuard('profile');
+
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: frame-ancestors 'none';");
-
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function baseUrl(): string
-{
-    $isHttps =
-        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
-        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-    return ($isHttps ? 'https' : 'http') . '://' . $host;
-}
-
-function loadLinks(string $filePath): array
-{
-    if (!is_file($filePath) || !is_readable($filePath)) {
-        return [];
-    }
-
-    try {
-        $json = file_get_contents($filePath);
-
-        if ($json === false) {
-            return [];
-        }
-
-        $data = json_decode(
-            $json,
-            associative: true,
-            flags: JSON_THROW_ON_ERROR
-        );
-
-        if (!is_array($data)) {
-            return [];
-        }
-
-        return array_values(array_filter($data, static function ($item): bool {
-            return is_array($item)
-                && isset($item['nome'], $item['link'], $item['icona'])
-                && is_string($item['nome'])
-                && is_string($item['link'])
-                && is_string($item['icona'])
-                && $item['nome'] !== ''
-                && $item['link'] !== ''
-                && $item['icona'] !== '';
-        }));
-    } catch (JsonException) {
-        return [];
-    }
-}
 
 $links = loadLinks(__DIR__ . '/../private/settings.json');
 $baseUrl = baseUrl();
@@ -113,6 +63,7 @@ $structuredData = [
   <meta name="twitter:title" content="Nefertidy | Link ufficiali">
   <meta name="twitter:description" content="Profili social verificati e aggiornamenti di Nefertidy.">
   <meta name="twitter:image" content="<?= e($ogImageUrl) ?>">
+  <?= adsenseAccountMeta() ?>
 
   <link href="./assets/icons/lock.png" rel="shortcut icon" type="image/x-icon">
   <link href="./assets/icons/lock.png" rel="apple-touch-icon">
@@ -187,8 +138,8 @@ $structuredData = [
         <?php else: ?>
           <?php foreach ($links as $index => $item): ?>
             <?php
-              $isExclusiveLink = $index === 0;
-              $href = $isExclusiveLink ? './open-browser.php?target=exclusive' : $item['link'];
+              $isExclusiveLink = ($item['isExclusive'] ?? false) === true;
+              $href = $isExclusiveLink ? './open-browser.php?target=' . $index : $item['link'];
             ?>
             <a
               href="<?= e($href) ?>"
@@ -233,9 +184,10 @@ $structuredData = [
           Trova in un unico posto i link ufficiali, i profili social verificati, gli aggiornamenti.
         </p>
       </section>
-
-      <div class="h-24"></div>
     </section>
   </main>
+
+  <?php require __DIR__ . '/../private/footer.php'; ?>
+  <?php require __DIR__ . '/../private/consent.php'; ?>
 </body>
 </html>
